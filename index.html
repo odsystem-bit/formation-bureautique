@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formation Bureautique - Pack Complet Microsoft Office</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            color: #fff;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 60px 20px 40px;
+            background: linear-gradient(135deg, rgba(79, 172, 254, 0.1) 0%, rgba(0, 242, 254, 0.1) 100%);
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            background: linear-gradient(90deg, #4facfe 0%, #00f2fe 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #a0aec0;
+            max-width: 600px;
+            margin: 0 auto 30px;
+        }
+
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: linear-gradient(90deg, #4facfe 0%, #00f2fe 100%);
+            color: #1a1a2e;
+            padding: 18px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 40px rgba(79, 172, 254, 0.4);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 50px rgba(79, 172, 254, 0.5);
+        }
+
+        /* Stats */
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            padding: 30px 20px;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #4facfe;
+        }
+
+        .stat-label {
+            color: #a0aec0;
+            font-size: 0.9rem;
+        }
+
+        /* Courses Section */
+        .courses-section {
+            padding: 40px 20px 60px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 40px;
+            color: #fff;
+        }
+
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+        }
+
+        .course-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 30px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .course-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(79, 172, 254, 0.3);
+        }
+
+        .course-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .course-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+        }
+
+        .course-icon.access { background: linear-gradient(135deg, #a31515, #d41111); }
+        .course-icon.excel { background: linear-gradient(135deg, #1d6f42, #28a745); }
+        .course-icon.outlook { background: linear-gradient(135deg, #0072c6, #00a4ef); }
+        .course-icon.powerpoint { background: linear-gradient(135deg, #d24726, #ff6b35); }
+        .course-icon.publisher { background: linear-gradient(135deg, #077568, #0d9488); }
+        .course-icon.visio { background: linear-gradient(135deg, #3955a3, #5c7cfa); }
+
+        .course-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+        }
+
+        .course-subtitle {
+            color: #a0aec0;
+            font-size: 0.85rem;
+        }
+
+        .course-content {
+            margin-bottom: 20px;
+        }
+
+        .course-content h4 {
+            color: #4facfe;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+
+        .content-list {
+            list-style: none;
+        }
+
+        .content-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            color: #cbd5e0;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .content-list li:last-child {
+            border-bottom: none;
+        }
+
+        .content-list li i {
+            color: #4facfe;
+            font-size: 0.7rem;
+        }
+
+        .course-badge {
+            display: inline-block;
+            background: rgba(79, 172, 254, 0.2);
+            color: #4facfe;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, rgba(79, 172, 254, 0.15) 0%, rgba(0, 242, 254, 0.15) 100%);
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .cta-section h2 {
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+
+        .cta-section p {
+            color: #a0aec0;
+            margin-bottom: 30px;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #64748b;
+            font-size: 0.85rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .stats {
+                gap: 30px;
+            }
+
+            .courses-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .course-card {
+                padding: 20px;
+            }
+        }
+
+        /* Animation */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .course-card {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        .course-card:nth-child(1) { animation-delay: 0.1s; }
+        .course-card:nth-child(2) { animation-delay: 0.2s; }
+        .course-card:nth-child(3) { animation-delay: 0.3s; }
+        .course-card:nth-child(4) { animation-delay: 0.4s; }
+        .course-card:nth-child(5) { animation-delay: 0.5s; }
+        .course-card:nth-child(6) { animation-delay: 0.6s; }
+    </style>
+</head>
+<body>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Formation Bureautique Complète</h1>
+        <p>Maîtrisez Microsoft Office avec notre pack de formations professionnelles : Access, Excel, Outlook, PowerPoint, Publisher et Visio</p>
+        <a href="https://drive.google.com/drive/folders/1k_pFNoxL_ObIQDrq2RT6e1aJ6tJ0Dyw2?usp=sharing" target="_blank" class="cta-button">
+            <i class="fab fa-google-drive"></i>
+            Accéder aux Formations
+        </a>
+    </section>
+
+    <!-- Stats -->
+    <section class="stats">
+        <div class="stat-item">
+            <div class="stat-number">6</div>
+            <div class="stat-label">Applications Office</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">100+</div>
+            <div class="stat-label">Heures de formation</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">20+</div>
+            <div class="stat-label">Modules complets</div>
+        </div>
+    </section>
+
+    <!-- Courses Section -->
+    <section class="courses-section">
+        <h2 class="section-title">Nos Formations</h2>
+        
+        <div class="courses-grid">
+            <!-- Access -->
+            <div class="course-card">
+                <div class="course-header">
+                    <div class="course-icon access">
+                        <i class="fas fa-database"></i>
+                    </div>
+                    <div>
+                        <h3 class="course-title">Microsoft Access</h3>
+                        <span class="course-subtitle">Gestion de bases de données</span>
+                    </div>
+                </div>
+                <div class="course-content">
+                    <h4>Contenu inclus :</h4>
+                    <ul class="content-list">
+                        <li><i class="fas fa-circle"></i> Access 2016 - Les fondamentaux</li>
+                        <li><i class="fas fa-circle"></i> Access 2016 - Techniques avancées</li>
+                        <li><i class="fas fa-circle"></i> Fichiers d'exercices pratiques</li>
+                    </ul>
+                </div>
+                <span class="course-badge">2 Formations</span>
+            </div>
+
+            <!-- Excel -->
+            <div class="course-card">
+                <div class="course-header">
+                    <div class="course-icon excel">
+                        <i class="fas fa-table"></i>
+                    </div>
+                    <div>
+                        <h3 class="course-title">Microsoft Excel</h3>
+                        <span class="course-subtitle">Tableur & Analyse de données</span>
+                    </div>
+                </div>
+                <div class="course-content">
+                    <h4>Contenu inclus :</h4>
+                    <ul class="content-list">
+                        <li><i class="fas fa-circle"></i> Apprendre Excel 2019 (Elephorm)</li>
+                        <li><i class="fas fa-circle"></i> Excel - Documents de cours</li>
+                        <li><i class="fas fa-circle"></i> Excel Intégral - Formation complète</li>
+                        <li><i class="fas fa-circle"></i> 7 Chapitres : Démarrage, Fichiers, Sélections, Feuilles, Affichage, Illustrations, Avancé</li>
+                    </ul>
+                </div>
+                <span class="course-badge">3 Formations</span>
+            </div>
+
+            <!-- Outlook -->
+            <div class="course-card">
+                <div class="course-header">
+                    <div class="course-icon outlook">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div>
+                        <h3 class="course-title">Microsoft Outlook</h3>
+                        <span class="course-subtitle">Messagerie & Organisation</span>
+                    </div>
+                </div>
+                <div class="course-content">
+                    <h4>Contenu inclus :</h4>
+                    <ul class="content-list">
+                        <li><i class="fas fa-circle"></i> Outlook 2016 - Formation complète</li>
+                        <li><i class="fas fa-circle"></i> 70+ Vidéos de formation</li>
+                        <li><i class="fas fa-circle"></i> Gestion emails, calendrier, contacts</li>
+                    </ul>
+                </div>
+                <span class="course-badge">70+ Vidéos</span>
+            </div>
+
+            <!-- PowerPoint -->
+            <div class="course-card">
+                <div class="course-header">
+                    <div class="course-icon powerpoint">
+                        <i class="fas fa-presentation"></i>
+                    </div>
+                    <div>
+                        <h3 class="course-title">Microsoft PowerPoint</h3>
+                        <span class="course-subtitle">Présentations professionnelles</span>
+                    </div>
+                </div>
+                <div class="course-content">
+                    <h4>Contenu inclus :</h4>
+                    <ul class="content-list">
+                        <li><i class="fas fa-circle"></i> Apprendre PowerPoint 2019</li>
+                        <li><i class="fas fa-circle"></i> PowerPoint 2016 - Les animations</li>
+                        <li><i class="fas fa-circle"></i> Création de diaporamas impactants</li>
+                    </ul>
+                </div>
+                <span class="course-badge">2 Formations</span>
+            </div>
+
+            <!-- Publisher -->
+            <div class="course-card">
+                <div class="course-header">
+                    <div class="course-icon publisher">
+                        <i class="fas fa-newspaper"></i>
+                    </div>
+                    <div>
+                        <h3 class="course-title">Microsoft Publisher</h3>
+                        <span class="course-subtitle">PAO & Design graphique</span>
+                    </div>
+                </div>
+                <div class="course-content">
+                    <h4>Contenu inclus :</h4>
+                    <ul class="content-list">
+                        <li><i class="fas fa-circle"></i> Publisher 2013 - Création de magazine</li>
+                        <li><i class="fas fa-circle"></i> Mise en page professionnelle</li>
+                        <li><i class="fas fa-circle"></i> Création de publications</li>
+                    </ul>
+                </div>
+                <span class="course-badge">1 Formation</span>
+            </div>
+
+            <!-- Visio -->
+            <div class="course-card">
+                <div class="course-header">
+                    <div class="course-icon visio">
+                        <i class="fas fa-project-diagram"></i>
+                    </div>
+                    <div>
+                        <h3 class="course-title">Microsoft Visio</h3>
+                        <span class="course-subtitle">Diagrammes & Schémas</span>
+                    </div>
+                </div>
+                <div class="course-content">
+                    <h4>Contenu inclus :</h4>
+                    <ul class="content-list">
+                        <li><i class="fas fa-circle"></i> 15 Chapitres complets</li>
+                        <li><i class="fas fa-circle"></i> Diagrammes, Organigrammes, Calendriers</li>
+                        <li><i class="fas fa-circle"></i> Intégration Power BI</li>
+                        <li><i class="fas fa-circle"></i> Fichiers d'exercices Visio 2019</li>
+                    </ul>
+                </div>
+                <span class="course-badge">15 Chapitres</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <h2>Prêt à commencer ?</h2>
+        <p>Accédez immédiatement à l'ensemble des formations et boostez vos compétences bureautiques !</p>
+        <a href="https://drive.google.com/drive/folders/1k_pFNoxL_ObIQDrq2RT6e1aJ6tJ0Dyw2?usp=sharing" target="_blank" class="cta-button">
+            <i class="fab fa-google-drive"></i>
+            Télécharger le Pack Complet
+        </a>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Formation Bureautique - Pack Microsoft Office Complet</p>
+    </footer>
+
+</body>
+</html>
